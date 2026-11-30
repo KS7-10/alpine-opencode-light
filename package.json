@@ -1,0 +1,17 @@
+{
+  "name": "alpine-opencode-light",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Slim OpenCode on a minimal Alpine Linux VM (4 GB RAM), free no-account models first. No local models.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test:guard": "node --test \"guard/test/*.test.ts\"",
+    "test:broker": "node --test \"broker/test/*.test.mjs\"",
+    "test": "node --test \"guard/test/*.test.ts\" \"broker/test/*.test.mjs\"",
+    "broker": "node broker/broker.mjs"
+  }
+}

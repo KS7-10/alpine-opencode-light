@@ -1,0 +1,15 @@
+alpine-opencode-light
+Copyright 2026 The alpine-opencode-light Contributors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This project reuses, under Apache-2.0, code from:
+- DevEnv ("mobile os"), Copyright 2026 The DevEnv Contributors (source project "mobile os"/DevEnv, Apache-2.0)
+  (the guard policy engine `guard/src/policy.ts` + `guard/src/redact.ts`, tests, and the OpenCode
+  integration patterns). See NOTICE in the source project. No personal information is included.
+
+It builds/downloads third-party software under separate licenses; see THIRD_PARTY_NOTICES.md:
+- OpenCode (MIT), https://opencode.ai (upstream source repository name to verify at build time) —
+  upstream 1.19.6, built slim for musl; not vendored; no source modifications shipped here.
+- Bun (MIT), https://github.com/oven-sh/bun — used only at build time.
+- Node.js (MIT), https://nodejs.org — runtime for the broker (Alpine `nodejs`, >= 22.18).

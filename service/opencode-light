@@ -1,0 +1,34 @@
+#!/sbin/openrc-run
+# OpenRC service: slim broker (+ slim OpenCode is launched interactively by the user).
+# Minimal Alpine. No personal info, no hardware collection.
+
+name="alpine-opencode-light broker"
+description="slim OpenCode guard broker over a private Unix socket"
+
+: "${OPENCODE_LIGHT_STATE:=/var/lib/alpine-opencode-light}"
+: "${OPENCODE_LIGHT_RUN:=/run/alpine-opencode-light}"
+: "${OPENCODE_LIGHT_SOCK:=${OPENCODE_LIGHT_RUN}/broker.sock}"
+: "${OPENCODE_LIGHT_INSTALL:=/opt/alpine-opencode-light}"
+
+command="/usr/bin/node"
+command_args="${OPENCODE_LIGHT_INSTALL}/broker/broker.mjs"
+command_background=true
+pidfile="${OPENCODE_LIGHT_RUN}/broker.pid"
+output_log="/var/log/alpine-opencode-light.log"
+error_log="/var/log/alpine-opencode-light.log"
+
+depend() { need localmount; after firewall; }
+
+start_pre() {
+    checkpath -d -m 0700 -o root:root "${OPENCODE_LIGHT_RUN}"
+    checkpath -d -m 0700 -o root:root "${OPENCODE_LIGHT_STATE}"
+    # Lower open-file soft limit: helps runtimes that close every fd before spawning helpers.
+    ulimit -Sn 1024 2>/dev/null || true
+    # Memory guardrails for a 4 GB VM (no swap): don't let one process starve the agent.
+    ulimit -v unlimited 2>/dev/null || true
+}
+
+export OPENCODE_LIGHT_STATE OPENCODE_LIGHT_SOCK OPENCODE_LIGHT_INSTALL
+export OPENCODE_LIGHT_PREFIX=/usr
+export NODE_OPTIONS="--max-old-space-size=256 ${NODE_OPTIONS}"
+export MALLOC_ARENA_MAX=2

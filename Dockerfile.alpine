@@ -1,0 +1,41 @@
+# Minimal Alpine image for slim OpenCode + guard broker. NO personal info, NO hardware details,
+# NO secrets, NO local model. Free no-account models. Target RAM: 4 GB VM (agent-only footprint far less).
+FROM alpine:3.21
+
+# Minimal set; no systemd, no extras. Kernel requirement applies to the HOST/VM, not the image.
+RUN apk add --no-cache \
+        musl \
+        busybox \
+        apk-tools \
+        nodejs \
+        npm \
+        ca-certificates \
+        git \
+        openrc \
+        xz \
+    && update-ca-certificates 2>/dev/null || true
+
+# Node >= 22.18 required; verify `node -v` on this Alpine release. No npm packages are installed.
+
+ENV OPENCODE_LIGHT_INSTALL=/opt/alpine-opencode-light \
+    OPENCODE_LIGHT_STATE=/var/lib/alpine-opencode-light \
+    OPENCODE_LIGHT_SOCK=/run/alpine-opencode-light/broker.sock \
+    OPENCODE_LIGHT_PREFIX=/usr \
+    OPENCODE_DISABLE_AUTOUPDATE=1 \
+    OPENCODE_DISABLE_PROJECT_CONFIG=1 \
+    NODE_OPTIONS=--max-old-space-size=256 \
+    MALLOC_ARENA_MAX=2
+
+# Slim OpenCode single binary (musl) + managed read-only config + guard. (Built in build/, pinned sha256.)
+COPY rootfs/ /
+COPY guard/ ${OPENCODE_LIGHT_INSTALL}/guard/
+COPY broker/ ${OPENCODE_LIGHT_INSTALL}/broker/
+COPY plugin/opencode-guard.js ${OPENCODE_LIGHT_INSTALL}/opencode-guard.js
+# Slim OpenCode binary is added by install.sh / build/opencode-musl.sh; not committed here.
+
+RUN mkdir -p /run/alpine-opencode-light /var/lib/alpine-opencode-light "${HOME:-/root}/workspace" \
+    && chmod 0444 /etc/opencode/opencode.json \
+    && chmod 0555 "${OPENCODE_LIGHT_INSTALL}/opencode-guard.js"
+
+# Nothing secret is baked in. Run: rc-service alpine-opencode-light start ; opencode
+CMD ["/bin/sh"]

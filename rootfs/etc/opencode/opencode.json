@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  "plugin": ["file:///opt/alpine-opencode-light/opencode-guard.js"],
+
+  "autoupdate": false,
+  "share": "disabled",
+  "lsp": false,
+  "formatter": false,
+  "snapshot": false,
+
+  "_comment_free_models": "No provider/model is pinned here on purpose. OpenCode's built-in FREE model(s) work with NO account and NO API key; choose one in-app with /model. No local model, no API key, no secrets in this file. Verify exact free model ids + reachability at OpenCode 1.19.6 on your 4 GB Alpine VM. A slim build should never require a paid key. Untrusted projects are run with OPENCODE_DISABLE_PROJECT_CONFIG=1 so a repo cannot inject providers/plugins/secrets."
+}

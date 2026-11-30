@@ -1,0 +1,17 @@
+﻿{
+    "name":  "@alpine-opencode-light/guard",
+    "version":  "0.1.0",
+    "private":  true,
+    "type":  "module",
+    "description":  "Slim policy engine (OpenCode tool calls); pure TS, no deps. No personal/hardware info.",
+    "exports":  {
+                    "./policy":  "./src/policy.ts",
+                    "./redact":  "./src/redact.ts"
+                },
+    "scripts":  {
+                    "test":  "node --test \"test/*.test.ts\""
+                },
+    "engines":  {
+                    "node":  "\u003e=22.18"
+                }
+}

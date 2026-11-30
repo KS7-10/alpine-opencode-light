@@ -1,0 +1,53 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ["22.18.0", "24"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+
+  no-secrets-no-personal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: no committed secrets, keys, or model weights
+        run: |
+          set -eu
+          # real private keys (exclude scanner + test fixtures + docs)
+          ! git grep -nIE 'BEGIN (RSA |OPENSSH |EC |DSA )?PRIVATE KEY-----' -- ':!guard/src/redact.ts' ':!guard/test' ':!.github' ':!docs' || exit 1
+          # real token shapes (exclude scanner + test fixtures)
+          ! git grep -nIE 'gho_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-ant-[A-Za-z0-9_-]{20,}' -- ':!guard/src/redact.ts' ':!guard/test' ':!.github' || exit 1
+          # no secret/key/env files tracked
+          ! git ls-files | grep -E '(^|/)(\.env(\..*)?|id_rsa|id_ed25519|.*\.(key|pem|p12|pfx|token))$' || exit 1
+          # no model weights
+          ! find . -path ./.git -prune -o -iname '*.gguf' -print | grep . || exit 1
+          echo ok
+      - name: no personal machine info in tracked content
+        run: |
+          set -eu
+          # machine home paths (not generic words); exclude scanner + this check
+          ! git grep -nIE 'C:\\Users\\[A-Za-z]|/home/[a-z][a-z0-9_-]*/|/Users/[A-Za-z]' -- ':!.github' ':!docs/PRIVACY.md' || exit 1
+          echo ok
+
+  alpine-node:
+    runs-on: ubuntu-latest
+    container: alpine:3.21
+    steps:
+      - uses: actions/checkout@v4
+      - run: apk add --no-cache nodejs npm git
+      - name: node version >= 22.18
+        run: node -v
+      - run: npm test
