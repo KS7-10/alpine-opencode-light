@@ -9,5 +9,5 @@
   "formatter": false,
   "snapshot": false,
 
-  "_comment_free_models": "No provider/model is pinned here on purpose. OpenCode's built-in FREE model(s) work with NO account and NO API key; choose one in-app with /model. No local model, no API key, no secrets in this file. Verify exact free model ids + reachability at OpenCode 1.19.6 on your 4 GB Alpine VM. A slim build should never require a paid key. Untrusted projects are run with OPENCODE_DISABLE_PROJECT_CONFIG=1 so a repo cannot inject providers/plugins/secrets."
+  "_comment_models": "No provider/model is pinned HERE on purpose. Default = OpenCode's built-in FREE model(s), NO account / NO key. BUT logged-in accounts with better memberships ARE allowed: `opencode auth login`, pick any provider/model in-app with /model; better memberships unlock BETTER MODELS + HIGHER RATE LIMITS (set by the provider, not by us; slim build strips nothing). No local model. No secrets in this file; account tokens live in OpenCode's own state, are NEVER committed, and the guard blocks the agent from reading/writing them. Verify exact free-model ids, providers, membership tiers, model names, and rate limits at OpenCode 1.19.6 on your 4 GB Alpine VM. Untrusted projects run with OPENCODE_DISABLE_PROJECT_CONFIG=1 so a repo cannot inject providers/plugins/secrets; your own login still works."
 }

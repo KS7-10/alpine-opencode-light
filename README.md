@@ -1,11 +1,9 @@
 # alpine-opencode-light
 
-**Slim OpenCode on a minimal Alpine Linux VM (4 GB RAM), free no-account models first.**
-No local models. No VRAM. No secrets. No personal info. No hardware info collected.
+**Slim OpenCode on a minimal Alpine Linux VM (4 GB RAM).** Free no-account models **first**; **logged-in accounts with better memberships can use better models + higher rate limits**. No local models. No VRAM. No secrets. No personal info. No hardware info collected.
 
 A trimmed take on the `mobile os` (DevEnv) "lightweight OpenCode" approach, retargeted from
-proot-on-Android to **native Alpine Linux**, with **local inference removed** and **free models
-prioritized**.
+proot-on-Android to **native Alpine Linux**, with **local inference removed**, **free models prioritized**, and **logged-in/better-membership accounts NOT omitted** (better models + higher rate limits).
 
 ## What this is
 
@@ -24,13 +22,17 @@ prioritized**.
   `NODE_OPTIONS=--max-old-space-size=256`, `nice`. Kernel in VM >= 5.9 (+ `ulimit`).
 - **4 GB VM**: agent-only footprint far below; free-cloud uses no local RAM; headroom for builds.
 
-## Free models, no bloat
+## Free models first + logged-in accounts (not omitted)
 
-OpenCode isn't a model. The slim build keeps OpenCode's **free, no-account provider**; **no API
-key, no paid provider, no account, no local model, no `llama.cpp`, no GGUF, no VRAM**. **Free !=
-offline** (needs network). **Local models are intentionally omitted.** See `docs/FREE_MODELS.md`.
-**Exact free-model ids + reachability at OpenCode 1.19.6 must be verified in-app (`/model`) and in
-CI without any secret**; none are invented here.
+OpenCode isn't a model. The slim build keeps **free, no-account** models **and** logged-in providers;
+**nothing paid is stripped**. **Default = free, no key, no account.** **Logged-in accounts with
+better memberships can use better models + higher rate limits** (`opencode auth login`, `/model`;
+membership/limits are the provider's; we add no throttling; account token is a **secret, not
+committed**, agent can't read/write it). **No local model, no `llama.cpp`, no GGUF, no VRAM.**
+**Free != offline.** **Local models are intentionally omitted.** See `docs/FREE_MODELS.md` +
+`docs/ACCOUNTS.md`. **Exact free-model ids, providers, membership tiers, model names, rate limits at
+OpenCode 1.19.6 must be verified in-app + `opencode auth login` without committing any secret**;
+nothing invented.
 
 ## No personal info, no hardware info
 

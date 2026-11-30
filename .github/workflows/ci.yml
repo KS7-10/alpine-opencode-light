@@ -31,7 +31,7 @@ jobs:
           # real token shapes (exclude scanner + test fixtures)
           ! git grep -nIE 'gho_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-ant-[A-Za-z0-9_-]{20,}' -- ':!guard/src/redact.ts' ':!guard/test' ':!.github' || exit 1
           # no secret/key/env files tracked
-          ! git ls-files | grep -E '(^|/)(\.env(\..*)?|id_rsa|id_ed25519|.*\.(key|pem|p12|pfx|token))$' || exit 1
+          ! git ls-files | grep -E '(^|/)(\.env(\..*)?|id_rsa|id_ed25519|auth\.json|\.credentials\.json|.*\.(key|pem|p12|pfx|token))$' || exit 1
           # no model weights
           ! find . -path ./.git -prune -o -iname '*.gguf' -print | grep . || exit 1
           echo ok
