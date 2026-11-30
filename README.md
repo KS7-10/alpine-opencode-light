@@ -1,6 +1,6 @@
 # alpine-opencode-light
 
-**Slim OpenCode on a minimal Alpine Linux VM (4 GB RAM).** Free no-account models **first**; **logged-in accounts with better memberships can use better models + higher rate limits**. No local models. No VRAM. No secrets. No personal info. No hardware info collected.
+**Slim OpenCode on a minimal Alpine Linux VM (4 GB RAM).** Free no-account models **first**; **logged-in accounts with better memberships can use better models + higher rate limits**. No local models. No VRAM. **Nothing personal or hardware-specific on GitHub; no secrets.** Inside the VM, it **can read hardware info + personal info** locally (not committed, not sent to GitHub; secrets still not exfiltrated).
 
 A trimmed take on the `mobile os` (DevEnv) "lightweight OpenCode" approach, retargeted from
 proot-on-Android to **native Alpine Linux**, with **local inference removed**, **free models prioritized**, and **logged-in/better-membership accounts NOT omitted** (better models + higher rate limits).
@@ -29,18 +29,23 @@ OpenCode isn't a model. The slim build keeps **free, no-account** models **and**
 better memberships can use better models + higher rate limits** (`opencode auth login`, `/model`;
 membership/limits are the provider's; we add no throttling; account token is a **secret, not
 committed**, agent can't read/write it). **No local model, no `llama.cpp`, no GGUF, no VRAM.**
-**Free != offline.** **Local models are intentionally omitted.** See `docs/FREE_MODELS.md` +
+**Free != offline; OpenCode itself is NOT offline** (needs network for a model; free no-account cloud or logged-in/better-membership provider; no local model; `opencode auth login`; can't run the agent offline). **What OpenCode creates can be offline** — e.g. a generated **offline Texas Hold'em** game runs with no network/deps/secrets. **Local models are intentionally omitted.** See `docs/FREE_MODELS.md` +
 `docs/ACCOUNTS.md`. **Exact free-model ids, providers, membership tiers, model names, rate limits at
 OpenCode 1.19.6 must be verified in-app + `opencode auth login` without committing any secret**;
 nothing invented.
 
-## No personal info, no hardware info
+## Privacy split: clean GitHub vs. open inside the VM
 
-Nothing personal or hardware-specific is read, stored, committed, or sent. No names, emails,
-tokens, keys, machine paths, device model, CPU/GPU, RAM-of-yours, serial, MAC/IP. "4 GB RAM" is a
-**target budget**, not a measurement. Managed config has no key. See `docs/PRIVACY.md`.
+**On GitHub / in the repo:** nothing personal, nothing hardware-specific, nothing secret. No names,
+emails, tokens, keys, machine paths, device model, CPU/GPU, RAM-of-yours, serial, MAC/IP, hardware
+profile, VM disk. "4 GB RAM" is a **target budget**, not a measurement. Managed config has no key.
+`.gitignore` + `.git/info/exclude` + CI scans + `git ls-files` review. Neutral local git identity.
+Nothing personal/hardware is auto-committed or sent to GitHub. **Inside the VM:** the agent **may
+read hardware info + personal info** locally; **not persisted to repo/GitHub**; **secrets are still
+not exfiltrated** (`isSecret`); **you** log in to providers; `share:disabled`. **Cloud free/better
+models still receive prompts you choose to send.** See `docs/PRIVACY.md`.
 GitHub needs an **owner account** to create a repo; repo **contents** carry no personal info.
-Use a **neutral local git identity** for commits. Keep the repo **private until ready to test**.
+Keep the repo **private until ready to test**.
 
 ## Layout
 

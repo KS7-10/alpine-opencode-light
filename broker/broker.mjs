@@ -10,7 +10,7 @@
 //     (interactive approval dialogs are NOT implemented here) — safe default;
 //   * project snapshots / undo, native prompts, and MCP phone tools are NOT implemented.
 //
-// No personal information is read, stored, or returned. Nothing about your hardware is collected.
+// No personal information is stored or sent to GitHub. Inside the VM, reading hardware info + personal info is ALLOWED; secrets are still blocked. Nothing is auto-committed.
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
@@ -65,13 +65,13 @@ function ctxFor(payload, grants) {
 
 const norm = (p) => { try { return path.resolve(String(p)).split(path.sep).join("/").replace(/\\/g, "/"); } catch { return String(p).replace(/\\/g, "/"); } };
 
-// Minimal, non-personal, non-hardware project context. No device/phone info.
+// Minimal project context. NOT injecting personal/hardware data; agent can still read hardware/personal info inside the VM via tools. Nothing personal/hardware is committed or sent to GitHub. Secrets stay blocked.
 function projectContext(cwd) {
   const proj = path.basename(cwd || DEFAULT_WS) || "project";
   return [
     `# alpine-opencode-light`,
     `Project: ${proj}. Current directory is the only place you should write.`,
-    `Environment: minimal Alpine Linux VM, 4 GB RAM, CPU-only. No local model; free no-account models are used.`,
+    `Environment: minimal Alpine Linux VM, 4 GB RAM, CPU-only. No local model; free no-account models + logged-in better memberships. Inside this VM you may read hardware info + personal info; nothing personal/hardware is committed to GitHub; secrets are not exfiltrated.`,
     `A slim guard checks every tool call. Tier-1/2 actions need a recorded human grant; tier-3 is denied. When denied, do not retry another way.`,
     `RAM is limited: avoid many parallel builds and subagents.`,
   ].join("\n");
