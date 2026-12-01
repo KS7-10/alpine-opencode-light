@@ -57,7 +57,7 @@ $p=Start-Process $Qemu -PassThru -WindowStyle Hidden -ArgumentList @(
   "-m",$MemoryMB,"-smp","2","-machine","accel=tcg","-cpu","max",
   "-drive","file=$disk,if=virtio,format=qcow2","-drive","file=$seedIso,if=virtio,format=raw,readonly=on",
   "-netdev","user,id=n0,hostfwd=tcp::$SshPort-:22","-device","virtio-net-pci,netdev=n0",
-  "-display","none","-monitor","none","-no-reboot","-serial","file:" + $Work + "\serial.log")
+  "-display","none","-vnc",":1","-monitor","none","-no-reboot","-serial","file:" + $Work + "\serial.log")
 $sshBase=@("-i",$key,"-o","StrictHostKeyChecking=no","-o","UserKnownHostsFile=/dev/null","-o","BatchMode=yes","-o","ConnectTimeout=5","-p",$SshPort,"root@127.0.0.1")
 Write-Host "[5] wait for SSH"; $deadline=(Get-Date).AddSeconds(300); $ready=$false
 while((Get-Date)-lt $deadline -and -not $p.HasExited){ & ssh.exe @sshBase "true" 2>$null; if($LASTEXITCODE -eq 0){$ready=$true;break}; Start-Sleep -Seconds 3 }
